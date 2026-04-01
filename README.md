@@ -59,7 +59,7 @@ src
 Clone the repository:
 
 ```
-git clone https://github.com/yourusername/portfolio.git
+git clone https://github.com//Karthick1717/Portfolio.git
 ```
 
 Go to the project folder:
@@ -111,11 +111,11 @@ I enjoy building scalable web applications and learning modern technologies.
 
 ## 📬 Contact
 
-Email: [your-email@example.com](mailto:your-email@example.com)
+Email: [karthiabd1717@gmail.com](mailto:your-email@example.com)
 
-GitHub: https://github.com/yourusername
+GitHub: https://github.com/Karthick1717
 
-LinkedIn: https://linkedin.com/in/yourprofile
+LinkedIn: https://linkedin.com/in/karthickk2004
 
 ---
 
