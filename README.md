@@ -8,7 +8,7 @@ It showcases my projects, skills, and contact information.
 ## 🚀 Live Website
 
 👉 **Portfolio Link:**
-https://your-firebase-link.web.app
+ https://karthick-k-portfolio.web.app
 
 ---
 
