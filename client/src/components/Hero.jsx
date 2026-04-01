@@ -1,4 +1,53 @@
+import { useState, useEffect } from "react"
+
 function Hero() {
+
+  const texts = [
+    "I am K.Karthick",
+    "Full Stack Developer",
+    "Java Developer"
+  ]
+
+  const [textIndex, setTextIndex] = useState(0)
+  const [charIndex, setCharIndex] = useState(0)
+  const [displayedText, setDisplayedText] = useState("")
+
+  useEffect(() => {
+
+    const typingSpeed = 80
+    const pauseTime = 1200
+
+    let timeout
+
+    if (charIndex < texts[textIndex].length) {
+
+      timeout = setTimeout(() => {
+        setDisplayedText(prev => prev + texts[textIndex][charIndex])
+        setCharIndex(charIndex + 1)
+      }, typingSpeed)
+
+    } else {
+
+      timeout = setTimeout(() => {
+
+        setDisplayedText("")
+        setCharIndex(0)
+
+        if (textIndex === texts.length - 1) {
+          setTextIndex(0)   // restart from first text
+        } else {
+          setTextIndex(textIndex + 1)
+        }
+
+      }, pauseTime)
+
+    }
+
+    return () => clearTimeout(timeout)
+
+  }, [charIndex, textIndex])
+
+
 
   return (
 
@@ -7,13 +56,16 @@ function Hero() {
       className="min-h-screen flex flex-col justify-center items-center text-center px-6"
     >
 
-      <h1 className="text-5xl md:text-6xl font-bold text-accent">
-        Hi, I'm K.Karthick
+      <h1 className="text-5xl md:text-6xl font-bold text-accent h-[80px]">
+
+        {displayedText}
+        <span className="animate-pulse">|</span>
+
       </h1>
 
       <p className="mt-6 max-w-xl text-lg">
-        Full Stack Developer passionate about building clean and scalable
-        web applications using modern technologies.
+        I build scalable web applications using modern technologies like
+        Java, React, Node.js and MongoDB.
       </p>
 
       <div className="flex gap-6 mt-8">
