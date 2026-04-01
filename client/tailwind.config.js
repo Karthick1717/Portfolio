@@ -2,11 +2,17 @@
 export default {
   content: [
     "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
+    "./src/**/*.{js,jsx,ts,tsx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        primary: "#FFFCF2",
+        secondary: "#252422",
+        accent: "#EB5E28",
+        highlight: "#CCC5B9",
+      },
+    },
   },
   plugins: [],
 }
-
