@@ -1,95 +1,87 @@
 import { useState } from "react"
 import { HiMenuAlt3, HiX } from "react-icons/hi"
 
-function Navbar(){
+function Navbar() {
 
-const [menu,setMenu]=useState(false)
+  const [menu, setMenu] = useState(false)
 
-const links=[
-{name:"Home",link:"#home"},
-{name:"About",link:"#about"},
-{name:"Skills",link:"#skills"},
-{name:"Projects",link:"#projects"},
-{name:"Contact",link:"#contact"},
-]
+  const links = [
+    { name: "Home", link: "#home" },
+    { name: "About", link: "#about" },
+    { name: "Skills", link: "#skills" },
+    { name: "Projects", link: "#projects" },
+    { name: "Contact", link: "#contact" },
+  ]
 
-return(
+  return (
 
-<nav className="fixed w-full z-50 bg-primary/80 backdrop-blur-md border-b border-highlight">
+    <nav className="fixed z-50 w-full border-b bg-background/80 backdrop-blur-md border-accent/20">
 
-<div className="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
+      <div className="flex items-center justify-between px-6 py-4 mx-auto max-w-7xl">
 
-{/* Logo */}
+        {/* Logo */}
+        <h1 className="text-2xl font-bold transition duration-300 cursor-pointer text-primary hover:text-highlight">
+          K.Karthick
+        </h1>
 
-<h1 className="text-2xl font-bold text-accent hover:scale-110 transition cursor-pointer">
-K.Karthick
-</h1>
+        {/* Desktop Menu */}
+        <ul className="hidden gap-10 font-medium md:flex text-accent">
 
+          {links.map((item, index) => (
+            <li key={index} className="relative group">
 
-{/* Desktop Menu */}
+              <a
+                href={item.link}
+                className="transition duration-300 hover:text-primary"
+              >
+                {item.name}
+              </a>
 
-<ul className="hidden md:flex gap-10 font-medium">
+              <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-primary transition-all duration-300 group-hover:w-full"></span>
 
-{links.map((item,index)=>(
-<li key={index} className="relative group">
+            </li>
+          ))}
 
-<a
-href={item.link}
-className="hover:text-accent transition"
->
-{item.name}
-</a>
+        </ul>
 
-<span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-accent transition-all duration-300 group-hover:w-full"></span>
+        {/* Mobile Menu Button */}
+        <button
+          className="text-2xl md:hidden text-accent"
+          onClick={() => setMenu(!menu)}
+        >
+          {menu ? <HiX /> : <HiMenuAlt3 />}
+        </button>
 
-</li>
-))}
+      </div>
 
-</ul>
+      {/* Mobile Menu */}
+      <div className={`md:hidden bg-background transition-all duration-500 overflow-hidden
+        ${menu ? "max-h-96 py-6" : "max-h-0"}
+      `}>
 
+        <ul className="flex flex-col items-center gap-6 text-accent">
 
-{/* Mobile Menu Button */}
+          {links.map((item, index) => (
+            <li key={index}>
 
-<button
-className="md:hidden text-2xl"
-onClick={()=>setMenu(!menu)}
->
-{menu ? <HiX/> : <HiMenuAlt3/>}
-</button>
+              <a
+                href={item.link}
+                onClick={() => setMenu(false)}
+                className="transition duration-300 hover:text-primary"
+              >
+                {item.name}
+              </a>
 
-</div>
+            </li>
+          ))}
 
+        </ul>
 
-{/* Mobile Menu */}
+      </div>
 
-<div className={`md:hidden bg-primary transition-all duration-500
-${menu ? "max-h-96" : "max-h-0 overflow-hidden"}
-`}>
+    </nav>
 
-<ul className="flex flex-col items-center gap-6 py-6">
-
-{links.map((item,index)=>(
-<li key={index}>
-
-<a
-href={item.link}
-onClick={()=>setMenu(false)}
-className="hover:text-accent transition"
->
-{item.name}
-</a>
-
-</li>
-))}
-
-</ul>
-
-</div>
-
-</nav>
-
-)
-
+  )
 }
 
 export default Navbar

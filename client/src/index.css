@@ -6,6 +6,6 @@ html{
   scroll-behavior: smooth;
 }
 
-body{
-  @apply bg-primary text-secondary;
+body {
+  @apply bg-background text-accent;
 }

@@ -29,16 +29,9 @@ function Hero() {
     } else {
 
       timeout = setTimeout(() => {
-
         setDisplayedText("")
         setCharIndex(0)
-
-        if (textIndex === texts.length - 1) {
-          setTextIndex(0)   // restart from first text
-        } else {
-          setTextIndex(textIndex + 1)
-        }
-
+        setTextIndex((textIndex + 1) % texts.length)
       }, pauseTime)
 
     }
@@ -48,38 +41,40 @@ function Hero() {
   }, [charIndex, textIndex])
 
 
-
   return (
 
     <section
       id="home"
-      className="min-h-screen flex flex-col justify-center items-center text-center px-6"
+      className="flex flex-col items-center justify-center min-h-screen px-6 text-center bg-background"
     >
 
-      <h1 className="text-5xl md:text-6xl font-bold text-accent h-[80px]">
+      {/* Heading */}
+      <h1 className="text-4xl md:text-6xl font-bold text-primary h-[80px]">
 
         {displayedText}
-        <span className="animate-pulse">|</span>
+        <span className="animate-pulse text-highlight">|</span>
 
       </h1>
 
-      <p className="mt-6 max-w-xl text-lg">
+      {/* Subtext */}
+      <p className="max-w-xl mt-6 text-lg text-accent/80">
         I build scalable web applications using modern technologies like
         Java, React, Node.js and MongoDB.
       </p>
 
-      <div className="flex gap-6 mt-8">
+      {/* Buttons */}
+      <div className="flex gap-6 mt-10">
 
         <a
           href="#projects"
-          className="bg-accent text-primary px-6 py-3 rounded-lg hover:scale-105 transition"
+          className="px-6 py-3 text-white transition-all duration-300 rounded-lg shadow-md bg-primary hover:bg-highlight hover:text-background"
         >
           View Projects
         </a>
 
         <a
           href="#contact"
-          className="border border-highlight px-6 py-3 rounded-lg hover:bg-highlight transition"
+          className="px-6 py-3 transition-all duration-300 border rounded-lg border-accent/30 text-accent hover:border-primary hover:text-primary"
         >
           Contact Me
         </a>

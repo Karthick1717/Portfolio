@@ -8,19 +8,17 @@ import Footer from "./components/Footer"
 
 function App() {
   return (
-    <div className="bg-primary text-secondary">
+    <div className="min-h-screen bg-background text-accent">
 
       <Navbar />
 
-      <Hero />
-
-      <About />
-
-      <Skills />
-
-      <Projects />
-
-      <Contact />
+      <main>
+        <Hero />
+        <About />
+        <Skills />
+        <Projects />
+        <Contact />
+      </main>
 
       <Footer />
 
