@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { HiMenuAlt3, HiX } from "react-icons/hi"
+import { HiMenuAlt3, HiX, HiCode } from "react-icons/hi"
 
 function Navbar() {
 
@@ -19,10 +19,10 @@ function Navbar() {
 
       <div className="flex items-center justify-between px-6 py-4 mx-auto max-w-7xl">
 
-        {/* Logo */}
-        <h1 className="text-2xl font-bold transition duration-300 cursor-pointer text-primary hover:text-highlight">
-          K.Karthick
-        </h1>
+        {/* Logo (Developer Icon) */}
+        <div className="text-3xl transition duration-300 cursor-pointer text-primary hover:text-highlight">
+          <HiCode className="transition-transform duration-300 hover:rotate-12" />
+        </div>
 
         {/* Desktop Menu */}
         <ul className="hidden gap-10 font-medium md:flex text-accent">
